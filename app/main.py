@@ -8,23 +8,16 @@ from app.outils.conversion import celsius_fahrenheit, km_mile
 from app.outils.finance import euro_devise
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
-
+from app.routes.general import router as general_router
 app = FastAPI(title="Mini-API")
+app.include_router(general_router)
+
 
 
 @app.exception_handler(MetierException)
 def metier_exception_handler(_request: Request, exc: MetierException):
     return JSONResponse(status_code=400, content={"message": str(exc)})
 
-
-@app.get("/")
-def route_racine():
-    return {"message": "Bienvenue sur l'API"}
-
-
-@app.get("/sante/")
-def route_sante():
-    return {"statut": "ok"}
 
 
 @app.get("/factorielle/{n}")
