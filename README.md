@@ -95,6 +95,11 @@ Toutes les routes sont en `GET`, et les réponses sont en JSON.
 |---|---|---|
 | `/celsius-fahrenheit?celsius=…` | `/celsius-fahrenheit?celsius=100` | `{"celsius": 100.0, "fahrenheit": 212.0}` |
 | `/km-mile?km=…` | `/km-mile?km=10` | `{"km": 10.0, "miles": 6.21}` |
+
+### Module finance
+
+| Route | Exemple | Réponse |
+|---|---|---|
 | `/euro-devise?montant=…&devise=…` | `/euro-devise?montant=100&devise=USD` | `{"montant": 100.0, "devise": "USD", "resultat": 108.0}` |
 
 Devises acceptées : USD, GBP, JPY, CHF.
@@ -111,13 +116,19 @@ Devises acceptées : USD, GBP, JPY, CHF.
 ```
 mini-api/
 ├── app/
-│   ├── main.py              # routes de l'API
+│   ├── main.py              # routeurs et gestionnaire d'erreurs
 │   ├── erreurs.py           # messages d'erreur partagés et exceptions
-│   └── outils/
-│       ├── math.py          # module math
-│       ├── texte.py         # module texte
-│       ├── conversion.py    # module conversion
-│       └── finance.py       # conversion euros vers devises
+│   ├── outils/              # fonctions métier, un fichier par module
+│   │   ├── math.py          # module math
+│   │   ├── texte.py         # module texte
+│   │   ├── conversion.py    # module conversion
+│   │   └── finance.py       # conversion euros vers devises
+│   └── routes/              # routes de l'API, un routeur par module
+│       ├── general.py       # message d'accueil et santé de l'API
+│       ├── math.py          # routes du module math
+│       ├── texte.py         # routes du module texte
+│       ├── conversion.py    # routes du module conversion
+│       └── finance.py       # routes du module finance
 ├── tests/                   # un fichier de tests par module, et test_main.py pour les routes
 ├── .github/
 │   ├── workflows/
@@ -148,6 +159,6 @@ mini-api/
 | Membre | GitHub | Rôle |
 |---|---|---|
 | Ali | [@Ali77225](https://github.com/Ali77225) | Module math, module texte, README, déploiement |
-| Dieudonne | [@dicoretoune5-maker](https://github.com/dicoretoune5-maker) | Module conversion |
+| Dieudonne | [@dicoretoune5-maker](https://github.com/dicoretoune5-maker) | Module conversion et Module finance |
 
-L'équipe comptait deux membres. Ali a réalisé les modules math et texte, Dieudonne a réalisé le module conversion, et le module validation n'a pas été réalisé.
+L'équipe comptait deux membres. Ali a réalisé les modules math et texte, Dieudonne a réalisé le module conversion et le module finance. Le module validation n'a pas été réalisé.
