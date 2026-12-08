@@ -6,11 +6,13 @@ from fastapi.responses import JSONResponse
 from app.erreurs import MetierException
 from app.outils.conversion import celsius_fahrenheit, km_mile
 from app.outils.finance import euro_devise
-from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 from app.routes.general import router as general_router
+from app.routes.math import router as math_router
+
 app = FastAPI(title="Mini-API")
 app.include_router(general_router)
+app.include_router(math_router)
 
 
 
@@ -20,25 +22,7 @@ def metier_exception_handler(_request: Request, exc: MetierException):
 
 
 
-@app.get("/factorielle/{n}")
-def route_factorielle(n: int):
-    try:
-        return {"n": n, "resultat": factorielle(n)}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
 
-
-@app.get("/est_premier/{n}")
-def route_est_premier(n: int):
-    return {"n": n, "resultat": est_premier(n)}
-
-
-@app.get("/pgcd/{a}/{b}")
-def route_pgcd(a: int, b: int):
-    try:
-        return {"a": a, "b": b, "resultat": pgcd(a, b)}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
 
 
 @app.get("/celsius-fahrenheit")
