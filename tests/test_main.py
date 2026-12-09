@@ -45,25 +45,25 @@ def test_route_factorielle_mauvais_type():
 
 # Tests de la route est_premier
 def test_route_est_premier_de_3():
-    r = client.get("/est_premier/3")
+    r = client.get("/est-premier/3")
     assert r.status_code == 200
     assert r.json()["resultat"] is True
 
 
 def test_route_est_premier_de_8():
-    r = client.get("/est_premier/8")
+    r = client.get("/est-premier/8")
     assert r.status_code == 200
     assert r.json()["resultat"] is False
 
 
 def test_route_est_premier_nombre_negatif():
-    r = client.get("/est_premier/-3")
+    r = client.get("/est-premier/-3")
     assert r.status_code == 200
     assert r.json()["resultat"] is False
 
 
 def test_route_est_premier_mauvais_type():
-    r = client.get("/est_premier/abc")
+    r = client.get("/est-premier/abc")
     assert r.status_code == 422
 
 
@@ -133,43 +133,43 @@ def test_route_km_mile_mauvais_type():
 
 # Tests de la route est_palindrome
 def test_route_est_palindrome_vrai():
-    r = client.get("/est_palindrome", params={"texte": "Ésope reste ici et se repose"})
+    r = client.get("/est-palindrome", params={"texte": "Ésope reste ici et se repose"})
     assert r.status_code == 200
     assert r.json() == {"texte": "Ésope reste ici et se repose", "resultat": True}
 
 
 def test_route_est_palindrome_faux():
-    r = client.get("/est_palindrome", params={"texte": "bonjour"})
+    r = client.get("/est-palindrome", params={"texte": "bonjour"})
     assert r.status_code == 200
     assert r.json() == {"texte": "bonjour", "resultat": False}
 
 
 def test_route_est_palindrome_texte_vide():
-    r = client.get("/est_palindrome", params={"texte": ""})
+    r = client.get("/est-palindrome", params={"texte": ""})
     assert r.status_code == 200
     assert r.json()["resultat"] is True
 
 
 def test_route_est_palindrome_texte_absent():
-    r = client.get("/est_palindrome")
+    r = client.get("/est-palindrome")
     assert r.status_code == 422
 
 
 # Tests de la route compter_voyelles
 def test_route_compter_voyelles():
-    r = client.get("/compter_voyelles", params={"texte": "Bonjour le monde"})
+    r = client.get("/compter-voyelles", params={"texte": "Bonjour le monde"})
     assert r.status_code == 200
     assert r.json() == {"texte": "Bonjour le monde", "resultat": 6}
 
 
 def test_route_compter_voyelles_texte_vide():
-    r = client.get("/compter_voyelles", params={"texte": ""})
+    r = client.get("/compter-voyelles", params={"texte": ""})
     assert r.status_code == 200
     assert r.json()["resultat"] == 0
 
 
 def test_route_compter_voyelles_texte_absent():
-    r = client.get("/compter_voyelles")
+    r = client.get("/compter-voyelles")
     assert r.status_code == 422
 
 

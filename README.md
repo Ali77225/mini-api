@@ -71,22 +71,22 @@ Toutes les routes sont en `GET`, et les réponses sont en JSON.
 | Route | Exemple | Réponse |
 |---|---|---|
 | `/` | `/` | `{"message": "Bienvenue sur l'API"}` |
-| `/sante/` | `/sante/` | `{"statut": "ok"}` |
+| `/sante` | `/sante` | `{"statut": "ok"}` |
 
 ### Module math
 
 | Route | Exemple | Réponse |
 |---|---|---|
 | `/factorielle/{n}` | `/factorielle/5` | `{"n": 5, "resultat": 120}` |
-| `/est_premier/{n}` | `/est_premier/7` | `{"n": 7, "resultat": true}` |
+| `/est-premier/{n}` | `/est-premier/7` | `{"n": 7, "resultat": true}` |
 | `/pgcd/{a}/{b}` | `/pgcd/22/16` | `{"a": 22, "b": 16, "resultat": 2}` |
 
 ### Module texte
 
 | Route | Exemple | Réponse |
 |---|---|---|
-| `/est_palindrome?texte=…` | `/est_palindrome?texte=kayak` | `{"texte": "kayak", "resultat": true}` |
-| `/compter_voyelles?texte=…` | `/compter_voyelles?texte=bonjour` | `{"texte": "bonjour", "resultat": 3}` |
+| `/est-palindrome?texte=…` | `/est-palindrome?texte=kayak` | `{"texte": "kayak", "resultat": true}` |
+| `/compter-voyelles?texte=…` | `/compter-voyelles?texte=bonjour` | `{"texte": "bonjour", "resultat": 3}` |
 | `/inverser?texte=…` | `/inverser?texte=bonjour` | `{"texte": "bonjour", "resultat": "ruojnob"}` |
 
 ### Module conversion
