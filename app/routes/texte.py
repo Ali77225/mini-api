@@ -4,13 +4,13 @@ from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
 router = APIRouter(tags=["Texte"])
 
-@router.get("/est_palindrome")
+@router.get("/est-palindrome")
 def route_est_palindrome(texte: str):
     return {"texte": texte, "resultat": est_palindrome(texte)}
 
 
 
-@router.get("/compter_voyelles")
+@router.get("/compter-voyelles")
 def route_compter_voyelles(texte: str):
     return {"texte": texte, "resultat": compter_voyelles(texte)}
 
@@ -18,15 +18,3 @@ def route_compter_voyelles(texte: str):
 @router.get("/inverser")
 def route_inverser(texte: str):
     return {"texte": texte, "resultat": inverser(texte)}
-
-
-
-
-
-
-
-
-
-
-
-

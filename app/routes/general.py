@@ -9,6 +9,6 @@ def route_racine():
 
 
 
-@router.get("/sante/")
+@router.get("/sante")
 def route_sante():
     return {"statut": "ok"}

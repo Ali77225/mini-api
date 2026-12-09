@@ -13,7 +13,7 @@ def route_factorielle(n: int):
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.get("/est_premier/{n}")
+@router.get("/est-premier/{n}")
 def route_est_premier(n: int):
     return {"n": n, "resultat": est_premier(n)}
 
