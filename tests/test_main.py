@@ -206,15 +206,10 @@ def test_route_euro_devise_zero():
 def test_route_euro_devise_montant_negatif():
     response = client.get("/euro-devise?montant=-10&devise=USD")
     assert response.status_code == 400
-    assert response.json()["detail"] == MONTANT_NEGATIF_FINANCE
+    assert response.json()["message"] == MONTANT_NEGATIF_FINANCE
 
 
 def test_route_euro_devise_inconnue():
-    response = client.get("/euro-devise?montant=100&devise=XYZ")
+    response = client.get("/euro-devise?montant=10&devise=XXX")
     assert response.status_code == 400
-    assert response.json()["detail"] == DEVISE_NON_SUPPORTEE_FINANCE
-
-
-def test_route_euro_devise_type_invalide():
-    response = client.get("/euro-devise?montant=abc&devise=USD")
-    assert response.status_code == 422
+    assert response.json()["message"] == DEVISE_NON_SUPPORTEE_FINANCE

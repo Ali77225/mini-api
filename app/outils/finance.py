@@ -1,7 +1,11 @@
-from app.erreurs import DEVISE_NON_SUPPORTEE_FINANCE, MONTANT_NEGATIF_FINANCE
+from app.erreurs import (
+    DEVISE_NON_SUPPORTEE_FINANCE,
+    MONTANT_NEGATIF_FINANCE,
+    MetierException,
+)
 
 
-class FinanceErreur(ValueError):
+class FinanceErreur(MetierException):
     """Exception levée pour les erreurs du module finance."""
 
 
