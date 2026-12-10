@@ -5,14 +5,15 @@ from app.erreurs import (
     LIMITE_FACTORIELLE,
     NOMBRE_NEGATIF_MATH,
     PGCD_INDEFINI_MATH,
+    MathErreur,
 )
 
 
 def factorielle(n: int) -> int:
     if n < 0:
-        raise ValueError(NOMBRE_NEGATIF_MATH)
+        raise MathErreur(NOMBRE_NEGATIF_MATH)
     if n > LIMITE_FACTORIELLE:
-        raise ValueError(DEPASSEMENT_DE_LIMITE_MATH)
+        raise MathErreur(DEPASSEMENT_DE_LIMITE_MATH)
     return 1 if n <= 1 else n * factorielle(n - 1)
 
 
@@ -29,7 +30,7 @@ def est_premier(n: int) -> bool:
 
 def pgcd(a: int, b: int) -> int:
     if a == 0 and b == 0:
-        raise ValueError(PGCD_INDEFINI_MATH)
+        raise MathErreur(PGCD_INDEFINI_MATH)
     a, b = abs(a), abs(b)
     while b != 0:
         a, b = b, a % b
