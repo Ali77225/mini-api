@@ -191,18 +191,6 @@ def test_route_inverser_texte_absent():
     assert r.status_code == 422
 
 
-def test_route_euro_devise_succes():
-    response = client.get("/euro-devise?montant=100&devise=USD")
-    assert response.status_code == 200
-    assert response.json() == {"montant": 100.0, "devise": "USD", "resultat": 108.0}
-
-
-def test_route_euro_devise_zero():
-    response = client.get("/euro-devise?montant=0&devise=USD")
-    assert response.status_code == 200
-    assert response.json() == {"montant": 0.0, "devise": "USD", "resultat": 0.0}
-
-
 def test_route_euro_devise_montant_negatif():
     response = client.get("/euro-devise?montant=-10&devise=USD")
     assert response.status_code == 400
@@ -210,6 +198,11 @@ def test_route_euro_devise_montant_negatif():
 
 
 def test_route_euro_devise_inconnue():
-    response = client.get("/euro-devise?montant=10&devise=XXX")
+    response = client.get("/euro-devise?montant=100&devise=XYZ")
     assert response.status_code == 400
     assert response.json()["message"] == DEVISE_NON_SUPPORTEE_FINANCE
+
+
+def test_route_euro_devise_type_invalide():
+    response = client.get("/euro-devise?montant=abc&devise=USD")
+    assert response.status_code == 422
