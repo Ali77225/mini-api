@@ -1,13 +1,8 @@
 from app.erreurs import (
     DEVISE_NON_SUPPORTEE_FINANCE,
     MONTANT_NEGATIF_FINANCE,
-    MetierException,
+    FinanceErreur,
 )
-
-
-class FinanceErreur(MetierException):
-    """Exception levée pour les erreurs du module finance."""
-
 
 TAUX_CONVERSION = {
     "USD": 1.08,

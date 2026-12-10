@@ -1,7 +1,11 @@
 import pytest
 
-from app.erreurs import DEVISE_NON_SUPPORTEE_FINANCE, MONTANT_NEGATIF_FINANCE
-from app.outils.finance import FinanceErreur, euro_devise
+from app.erreurs import (
+    DEVISE_NON_SUPPORTEE_FINANCE,
+    MONTANT_NEGATIF_FINANCE,
+    FinanceErreur,
+)
+from app.outils.finance import euro_devise
 
 
 def test_euro_devise_succes():

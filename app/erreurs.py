@@ -15,6 +15,11 @@ class ConversionErreur(MetierException):
     """Erreur levée lors d'une conversion invalide."""
 
 
+
+class FinanceErreur(MetierException):
+    """Erreur levée lors d'une opération financière invalide."""
+
+
 ZERO_ABSOLU_CELSIUS = -273.15
 
 # Module math
