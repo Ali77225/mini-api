@@ -1,6 +1,6 @@
 import pytest
 
-from app.erreurs import LIMITE_FACTORIELLE
+from app.erreurs import LIMITE_FACTORIELLE, MathErreur
 from app.outils.math import est_premier, factorielle, pgcd
 
 
@@ -19,12 +19,12 @@ def test_factorielle_de_LIMITE_FACTORIELLE():
 
 
 def test_factorielle_negative():
-    with pytest.raises(ValueError):
+    with pytest.raises(MathErreur):
         factorielle(-1)
 
 
 def test_factorielle_hors_limite():
-    with pytest.raises(ValueError):
+    with pytest.raises(MathErreur):
         factorielle(LIMITE_FACTORIELLE + 1)
 
 
@@ -82,5 +82,5 @@ def test_pgcd_normal_negatif():
 
 
 def test_pgcd_erreur():
-    with pytest.raises(ValueError):
+    with pytest.raises(MathErreur):
         pgcd(0, 0)

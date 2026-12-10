@@ -29,13 +29,13 @@ def test_route_factorielle_de_5():
 def test_route_factorielle_hors_limite():
     r = client.get(f"/factorielle/{LIMITE_FACTORIELLE + 1}")
     assert r.status_code == 400
-    assert r.json()["detail"] == DEPASSEMENT_DE_LIMITE_MATH
+    assert r.json()["message"] == DEPASSEMENT_DE_LIMITE_MATH
 
 
 def test_route_factorielle_negatif():
     r = client.get("/factorielle/-1")
     assert r.status_code == 400
-    assert r.json()["detail"] == NOMBRE_NEGATIF_MATH
+    assert r.json()["message"] == NOMBRE_NEGATIF_MATH
 
 
 def test_route_factorielle_mauvais_type():
@@ -89,7 +89,7 @@ def test_route_pgcd_b_nul():
 def test_route_pgcd_indéfinis():
     r = client.get("/pgcd/0/0")
     assert r.status_code == 400
-    assert r.json()["detail"] == PGCD_INDEFINI_MATH
+    assert r.json()["message"] == PGCD_INDEFINI_MATH
 
 
 def test_route_pgcd_mauvais_type():

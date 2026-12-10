@@ -108,7 +108,7 @@ Devises acceptées : USD, GBP, JPY, CHF.
 
 | Code | Quand |
 |---|---|
-| `400` | Valeur refusée par la règle de la fonction : nombre négatif pour factorielle, pgcd(0, 0), température sous le zéro absolu, distance négative, devise inconnue… Le message d'erreur est dans la clé `detail` (math, euros) ou `message` (celsius et km, via le gestionnaire global d'erreurs). |
+| `400` | Valeur refusée par la règle de la fonction : nombre négatif pour factorielle, pgcd(0, 0), température sous le zéro absolu, distance négative, montant négatif, devise inconnue… Le message d'erreur est toujours dans la clé `message`, renvoyé par le gestionnaire global d'erreurs (`MetierException`). |
 | `422` | Paramètre manquant ou du mauvais type (par exemple `/factorielle/abc`). Cette erreur est renvoyée automatiquement par FastAPI. |
 
 ## Structure du projet
